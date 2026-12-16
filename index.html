@@ -484,13 +484,20 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
 
 /* ===== contact form -> opens email ===== */
 /* ===== contact form ===== */
-const WEB3FORMS_KEY=''; // paste your free Web3Forms access key here
+const SHEET_URL=''; // Google Apps Script web app URL (unlimited, saves to Google Sheet + emails)
+const WEB3FORMS_KEY=''; // optional backup: Web3Forms access key
 const cf=document.getElementById('cform');
 const thanks=n=>{cf.innerHTML='<div style="padding:30px 10px"><div style="font-size:3rem">✅</div><h3 style="margin:10px 0">Thank you'+(n?', '+n.replace(/</g,''):'')+'!</h3><p style="color:var(--muted)">Your message has been sent. I will reply within a few hours.</p></div>'};
 cf.onsubmit=async e=>{
   e.preventDefault();
   const btn=cf.querySelector('button'),n=cname.value.trim(),em=cemail.value.trim(),m=cmsg.value.trim();
   const mail=()=>{location.href=`mailto:nouman.webstudio@gmail.com?subject=${encodeURIComponent('New project from '+n)}&body=${encodeURIComponent(m+'\n\nFrom: '+n+' ('+em+')')}`};
+  if(SHEET_URL){
+    btn.disabled=true;btn.textContent='Sending...';
+    try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({name:n,email:em,message:m,botcheck:cf.botcheck.checked?'1':''})});thanks(n)}
+    catch(_){btn.disabled=false;btn.textContent='Send Message →';mail()}
+    return;
+  }
   if(!WEB3FORMS_KEY){mail();return}
   btn.disabled=true;btn.textContent='Sending...';
   const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
