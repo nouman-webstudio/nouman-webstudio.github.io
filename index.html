@@ -480,10 +480,20 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
 });
 
 /* ===== contact form -> opens email ===== */
-document.getElementById('cform').onsubmit=e=>{
+document.getElementById('cform').onsubmit=async e=>{
   e.preventDefault();
-  const n=cname.value,em=cemail.value,m=cmsg.value;
-  location.href=`mailto:nouman.webstudio@gmail.com?subject=${encodeURIComponent('New project from '+n)}&body=${encodeURIComponent(m+'\n\nFrom: '+n+' ('+em+')')}`;
+  const f=e.target,btn=f.querySelector('button'),n=cname.value.trim(),em=cemail.value.trim(),m=cmsg.value.trim();
+  btn.disabled=true;btn.textContent='Sending...';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/nouman.webstudio@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:n,email:em,message:m,_subject:'New project inquiry from '+n,_replyto:em,_template:'table',_captcha:'false'})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||d.success===false||d.success==='false') throw 0;
+    f.innerHTML='<div style="padding:30px 10px"><div style="font-size:3rem">✅</div><h3 style="margin:10px 0">Thank you, '+n.replace(/</g,'')+'!</h3><p style="color:var(--muted)">Your message has been sent. I will reply to '+em.replace(/</g,'')+' within a few hours.</p></div>';
+  }catch(_){
+    btn.disabled=false;btn.textContent='Send Message →';
+    location.href=`mailto:nouman.webstudio@gmail.com?subject=${encodeURIComponent('New project from '+n)}&body=${encodeURIComponent(m+'\n\nFrom: '+n+' ('+em+')')}`;
+  }
 };
 document.getElementById('yr').textContent=new Date().getFullYear();
 
