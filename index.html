@@ -378,12 +378,8 @@ footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:v
     <div class="contact-box rv">
       <h2>Let's build <span class="grad">something great</span></h2>
       <p>Tell me about your project. I usually reply within a few hours.</p>
-      <form id="cform" action="https://formsubmit.co/nouman.webstudio@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New project inquiry - Nouman Web Studio">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://nouman-webstudio.github.io/?sent=1#contact">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <form id="cform">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <input type="text" id="cname" name="name" placeholder="Your name" required>
         <input type="email" id="cemail" name="email" placeholder="Your email" required>
         <textarea id="cmsg" name="message" placeholder="What do you need? (website, app, redesign...)" required></textarea>
@@ -487,14 +483,24 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
 });
 
 /* ===== contact form -> opens email ===== */
-document.getElementById('cform').addEventListener('submit',e=>{
-  const b=e.target.querySelector('button');setTimeout(()=>{b.disabled=true;b.textContent='Sending...'},0);
-});
-if(new URLSearchParams(location.search).get('sent')){
-  const f=document.getElementById('cform');
-  f.innerHTML='<div style="padding:30px 10px"><div style="font-size:3rem">✅</div><h3 style="margin:10px 0">Thank you!</h3><p style="color:var(--muted)">Your message has been sent. I will reply within a few hours.</p></div>';
-  history.replaceState(null,'',location.pathname+'#contact');
-}
+/* ===== contact form ===== */
+const WEB3FORMS_KEY=''; // paste your free Web3Forms access key here
+const cf=document.getElementById('cform');
+const thanks=n=>{cf.innerHTML='<div style="padding:30px 10px"><div style="font-size:3rem">✅</div><h3 style="margin:10px 0">Thank you'+(n?', '+n.replace(/</g,''):'')+'!</h3><p style="color:var(--muted)">Your message has been sent. I will reply within a few hours.</p></div>'};
+cf.onsubmit=async e=>{
+  e.preventDefault();
+  const btn=cf.querySelector('button'),n=cname.value.trim(),em=cemail.value.trim(),m=cmsg.value.trim();
+  const mail=()=>{location.href=`mailto:nouman.webstudio@gmail.com?subject=${encodeURIComponent('New project from '+n)}&body=${encodeURIComponent(m+'\n\nFrom: '+n+' ('+em+')')}`};
+  if(!WEB3FORMS_KEY){mail();return}
+  btn.disabled=true;btn.textContent='Sending...';
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'New project inquiry from '+n,from_name:'Nouman Web Studio website',name:n,email:em,replyto:em,message:m,botcheck:cf.botcheck.checked})});
+    const d=await r.json();clearTimeout(t);
+    if(d.success) thanks(n); else throw 0;
+  }catch(_){clearTimeout(t);btn.disabled=false;btn.textContent='Send Message →';mail()}
+};
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* show websites first */
