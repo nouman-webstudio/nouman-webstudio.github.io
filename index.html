@@ -8,6 +8,20 @@
 <meta name="description" content="Muhammad Nouman builds modern websites and Android apps for small businesses. Fast delivery, fair prices, clean design.">
 <meta property="og:title" content="Nouman Web Studio | Websites & Apps">
 <meta property="og:description" content="Modern websites and Android apps for small businesses.">
+<meta name="keywords" content="website developer, Android app developer, small business website, online store, SEO setup, Muhammad Nouman, Nouman Web Studio">
+<meta name="author" content="Muhammad Nouman">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07070d">
+<link rel="canonical" href="https://nouman-webstudio.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nouman Web Studio">
+<meta property="og:url" content="https://nouman-webstudio.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Nouman Web Studio | Websites & Apps">
+<meta name="twitter:description" content="Modern websites and Android apps for small businesses, built by Muhammad Nouman.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Nouman Web Studio","url":"https://nouman-webstudio.github.io/","email":"nouman.webstudio@gmail.com","description":"Muhammad Nouman builds modern websites and Android apps for small businesses. Fast delivery, fair prices, clean design.","founder":{"@type":"Person","name":"Muhammad Nouman"},"makesOffer":[{"@type":"Offer","name":"Starter Website","price":"49","priceCurrency":"USD","description":"1-page mobile-friendly website with WhatsApp and call buttons, delivered in 3 days."},{"@type":"Offer","name":"Business Website","price":"149","priceCurrency":"USD","description":"Up to 5 pages with basic SEO setup, Google Business Profile and contact form, delivered in 7 days."},{"@type":"Offer","name":"Android App","price":"299","priceCurrency":"USD","description":"Custom Android app with Play Store publishing and 1 month free support."}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -123,6 +137,19 @@ section{padding:100px 0}
 .price.pop{border-color:#7c5cff;box-shadow:0 0 0 1px #7c5cff,0 30px 80px #7c5cff33;position:relative}
 .badge{position:absolute;top:18px;right:18px;font-size:.72rem;padding:4px 12px;border-radius:50px;background:linear-gradient(90deg,var(--a1),var(--a2));font-weight:600}
 
+/* pricing faq */
+.price{display:flex;flex-direction:column}
+.price .btn{margin-top:auto;justify-content:center}
+.price .note{font-size:.82rem;margin:-12px 0 20px}
+.faq{max-width:820px;margin:56px auto 0;text-align:left}
+.faq h3{text-align:center;font-size:1.5rem;margin-bottom:24px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:#ffffff06;padding:18px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq details p{color:var(--muted);font-size:.94rem;margin-top:10px}
+.price-note{text-align:center;color:var(--muted);font-size:.9rem;max-width:720px;margin:34px auto 0}
+footer .flinks{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+footer .flinks a:hover{color:var(--text)}
+
 /* contact */
 .contact-box{background:linear-gradient(135deg,#7c5cff22,#00e5ff11);border:1px solid var(--line);border-radius:30px;padding:60px 40px;text-align:center}
 .contact-box h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:14px}
@@ -188,7 +215,7 @@ footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:v
         <a href="#projects" class="btn btn-o">See My Work</a>
       </div>
       <div class="stats">
-        <div><b data-count="3">0</b><span>Live Websites</span></div>
+        <div><b data-count="5">0</b><span>Live Websites</span></div>
         <div><b data-count="3">0</b><span>Android Apps Built</span></div>
         <div><b data-count="1">0</b><span>App on Play Store</span></div>
         <div><b data-count="7">0</b><span>Day Delivery</span></div>
@@ -233,7 +260,8 @@ footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:v
       <p>Live websites, real apps, and demo templates you can preview right now.</p>
     </div>
     <div class="filters rv">
-      <button class="on" data-f="web">🌐 Websites</button>
+      <button class="on" data-f="all">⭐ All Projects</button>
+      <button data-f="web">🌐 Websites</button>
       <button data-f="store">🛒 Online Stores</button>
       <button data-f="app">📱 Android Apps</button>
       <button data-f="demo">✨ Demos</button>
@@ -246,6 +274,24 @@ footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:v
           <p>A live website full of free online calculators, with SEO, sitemap and FAQ pages.</p>
           <div class="chips"><span>HTML/CSS/JS</span><span>SEO</span><span>Responsive</span></div>
           <div class="pbtns"><a class="pbtn" href="https://globalratecalculator.com" target="_blank" rel="noopener">Visit Live Site →</a></div>
+        </div>
+      </div>
+      <div class="card proj tilt rv" data-cat="web">
+        <div class="thumb" style="background:linear-gradient(135deg,#00c2a8,#2b7be2)"><img class="shot" loading="lazy" alt="ToolCalc Korean calculator website screenshot" src="https://image.thum.io/get/width/700/crop/700/https://noumansyan786-ux.github.io/ToolCalc/" onerror="this.remove()"><span class="plogo-e">🧮</span><span class="pbadge">LIVE</span></div>
+        <div class="body">
+          <h3>ToolCalc — Korean Calculator Website</h3>
+          <p>A live Korean/English calculator website built for South Korea, with age and unit tools at separate URLs, a full SEO blog in both languages, and a mobile-friendly design.</p>
+          <div class="chips"><span>HTML/CSS/JS</span><span>SEO</span><span>Korean/English</span></div>
+          <div class="pbtns"><a class="pbtn" href="https://noumansyan786-ux.github.io/ToolCalc/" target="_blank" rel="noopener">Visit Live Site →</a></div>
+        </div>
+      </div>
+      <div class="card proj tilt rv" data-cat="web">
+        <div class="thumb" style="background:linear-gradient(135deg,#0f766e,#84cc16)"><img class="shot" loading="lazy" alt="Islamic Studies blog screenshot" src="https://image.thum.io/get/width/700/crop/700/https://islamicstudies780.blogspot.com/" onerror="this.remove()"><span class="plogo-e">📖</span><span class="pbadge">LIVE</span></div>
+        <div class="body">
+          <h3>Islamic Studies Blog</h3>
+          <p>A live Islamic content blog with Quran and dua articles, plus About, Contact, Privacy Policy, Terms and Disclaimer pages.</p>
+          <div class="chips"><span>Blog</span><span>Content</span><span>SEO Pages</span></div>
+          <div class="pbtns"><a class="pbtn" href="https://islamicstudies780.blogspot.com/" target="_blank" rel="noopener">Visit Live Site →</a></div>
         </div>
       </div>
       <div class="card proj tilt rv" data-cat="web">
@@ -346,28 +392,40 @@ footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:v
     <div class="sec-head rv">
       <small>Pricing</small>
       <h2>Fair, simple prices</h2>
-      <p>No hidden fees. Domain and hosting are bought in your own name.</p>
+      <p>Clear starting prices with everything listed up front. No hidden fees — domain and hosting are bought in your own name, so you always own your website.</p>
     </div>
     <div class="grid g3">
       <div class="card price tilt rv">
         <h3>Starter</h3><div class="amt"><small>Starting from </small>$49</div>
-        <p>For a business that just needs to be online.</p>
-        <ul><li>1-page website</li><li>Mobile friendly</li><li>WhatsApp & call buttons</li><li>Delivered in 3 days</li></ul>
+        <p>For a business that just needs to be online — a clean one-page presence customers can find and contact.</p>
+        <ul><li>1-page website (home, services, about & contact sections)</li><li>Mobile-friendly design for phones and desktop</li><li>WhatsApp & call buttons</li><li>Your photos, logo and business details added</li><li>Basic on-page SEO (title & description)</li><li>2 revision rounds included</li><li>Delivered in 3 days</li></ul>
+        <p class="note">Best for: shops, salons, restaurants and freelancers who need a professional page fast.</p>
         <a href="#contact" class="btn btn-o">Choose Starter</a>
       </div>
       <div class="card price pop tilt rv">
         <span class="badge">Most Popular</span>
         <h3>Business</h3><div class="amt"><small>Starting from </small>$149</div>
-        <p>A full website that brings customers.</p>
-        <ul><li>Up to 5 pages</li><li>Basic SEO setup</li><li>Google Business Profile</li><li>Contact form</li><li>Delivered in 7 days</li></ul>
+        <p>A full website that brings customers — more pages, search setup and a contact form working together.</p>
+        <ul><li>Up to 5 pages (home, services, gallery, about, contact)</li><li>Mobile-friendly, fast-loading design</li><li>Basic SEO setup (titles, descriptions, sitemap)</li><li>Google Business Profile setup for Google Maps</li><li>Contact form + WhatsApp & call buttons</li><li>3 revision rounds included</li><li>Delivered in 7 days</li></ul>
+        <p class="note">Best for: growing businesses that want enquiries from Google search and Maps.</p>
         <a href="#contact" class="btn btn-p">Choose Business</a>
       </div>
       <div class="card price tilt rv">
         <h3>App</h3><div class="amt"><small>Starting from </small>$299</div>
-        <p>Your own Android app on Play Store.</p>
-        <ul><li>Custom Android app</li><li>Play Store publishing</li><li>Ads or login options</li><li>1 month free support</li></ul>
+        <p>Your own Android app on the Play Store, built around your business idea.</p>
+        <ul><li>Custom Android app (design + core features)</li><li>Play Store publishing help</li><li>Ads or login options</li><li>App icon and store listing text</li><li>Testing on real Android phones</li><li>1 month free support after launch</li></ul>
+        <p class="note">Best for: calculators, tools, content apps and small business apps. Final price depends on features.</p>
         <a href="#contact" class="btn btn-o">Choose App</a>
       </div>
+    </div>
+    <p class="price-note">Prices above are starting prices in USD. The final price is confirmed after I see your project — no surprises later. Domain and hosting are bought in your own name and paid by you directly to the provider, so your website always belongs to you. Payment is normally split: a part to start the work and the rest when your project is delivered and live.</p>
+    <div class="faq rv">
+      <h3>Pricing Questions</h3>
+      <details><summary>What do I need to provide to start?</summary><p>Your business name, logo (if you have one), photos, services with prices, and your phone/WhatsApp number. If you don't have content ready, I will guide you on what to send — you can start with just your idea.</p></details>
+      <details><summary>Who owns the website and domain?</summary><p>You do. Domain and hosting are bought in your own name, and the finished website is handed over to you. I only build and set it up for you.</p></details>
+      <details><summary>How does payment work?</summary><p>Payment is normally split into two parts: a part to start the work and the remaining part when your project is delivered. The exact final price is confirmed before we start, after I understand your project.</p></details>
+      <details><summary>Can I request changes after delivery?</summary><p>Yes. Each plan includes revision rounds during the build, and the App plan includes 1 month of free support after launch. Bigger changes after delivery can be quoted separately.</p></details>
+      <details><summary>My project doesn't fit these plans. What then?</summary><p>Send me a message with your idea. Online stores, redesigns, extra pages and custom features are quoted individually based on the work involved.</p></details>
     </div>
   </div>
 </section>
@@ -391,7 +449,10 @@ footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:v
 </section>
 
 <footer>
-  <div class="container">© <span id="yr"></span> Nouman Web Studio · Muhammad Nouman · Dubai, UAE</div>
+  <div class="container">
+    <div class="flinks"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="mailto:nouman.webstudio@gmail.com">nouman.webstudio@gmail.com</a></div>
+    © <span id="yr"></span> Nouman Web Studio · Muhammad Nouman · Dubai, UAE
+  </div>
 </footer>
 </div>
 
@@ -479,7 +540,7 @@ links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('ope
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');
-  document.querySelectorAll('.proj').forEach(p=>p.classList.toggle('hide',p.dataset.cat!==b.dataset.f));
+  document.querySelectorAll('.proj').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.cat!==b.dataset.f));
 });
 
 /* ===== contact form -> opens email ===== */
